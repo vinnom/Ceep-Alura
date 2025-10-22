@@ -1,5 +1,14 @@
 package br.com.alura.ceep.ui.activity;
 
+import static br.com.alura.ceep.R.id.home_ajuda_feedback;
+import static br.com.alura.ceep.R.id.home_layout_grade;
+import static br.com.alura.ceep.R.id.home_layout_lista;
+import static br.com.alura.ceep.ui.activity.Constantes.CHAVE_NOTA;
+import static br.com.alura.ceep.ui.activity.Constantes.CODIGO_NOTA_EDITADA;
+import static br.com.alura.ceep.ui.activity.Constantes.CODIGO_NOTA_INSERIDA;
+import static br.com.alura.ceep.ui.activity.TipoLayout.GRID;
+import static br.com.alura.ceep.ui.activity.TipoLayout.LISTA;
+
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -22,15 +31,6 @@ import br.com.alura.ceep.R;
 import br.com.alura.ceep.model.Nota;
 import br.com.alura.ceep.ui.activity.adapter.ListaNotasAdapter;
 import br.com.alura.ceep.ui.activity.utilitario.NotasCallback;
-
-import static br.com.alura.ceep.R.id.home_ajuda_feedback;
-import static br.com.alura.ceep.R.id.home_layout_grade;
-import static br.com.alura.ceep.R.id.home_layout_lista;
-import static br.com.alura.ceep.ui.activity.Constantes.CHAVE_NOTA;
-import static br.com.alura.ceep.ui.activity.Constantes.CODIGO_NOTA_EDITADA;
-import static br.com.alura.ceep.ui.activity.Constantes.CODIGO_NOTA_INSERIDA;
-import static br.com.alura.ceep.ui.activity.TipoLayout.GRID;
-import static br.com.alura.ceep.ui.activity.TipoLayout.LISTA;
 
 public class ListaNotasActivity extends AppCompatActivity {
 
@@ -113,13 +113,13 @@ public class ListaNotasActivity extends AppCompatActivity {
 	private void alteraLayout(MenuItem item) {
 		SharedPreferences.Editor editorLayout = getPreferences(MODE_PRIVATE).edit();
 		switch(item.getItemId()) {
-			case home_layout_grade:
+			case 1000001:
 				escolheLayout(editorLayout, home_layout_grade);
 				break;
-			case home_layout_lista:
+			case 1000007:
 				escolheLayout(editorLayout, home_layout_lista);
 				break;
-			case home_ajuda_feedback:
+			case 1000018:
 				startActivity(new Intent(ListaNotasActivity.this, FeedbackActivity.class));
 				break;
 			default:
