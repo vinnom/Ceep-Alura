@@ -34,6 +34,9 @@ android {
         }
     }
 
+    buildFeatures {
+        viewBinding = true
+    }
 }
 
 dependencies {
@@ -48,4 +51,5 @@ dependencies {
     implementation(libs.cardview)
     implementation(libs.recyclerview)
     implementation(libs.material)
+    implementation(libs.datastore)
 }

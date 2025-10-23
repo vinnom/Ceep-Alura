@@ -9,12 +9,13 @@ appcompat = "1.7.1"
 constraintlayout = "2.2.1"
 cardview = "1.0.0"
 recyclerview = "1.4.0"
+datastore = "1.1.7"
 
 # Material Design
 material = "1.13.0"
 
 # Room
-room = "2.8.2"
+room = "2.8.3"
 
 # Testing
 junit = "4.13.2"
@@ -27,6 +28,7 @@ appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat"
 constraintlayout = { module = "androidx.constraintlayout:constraintlayout", version.ref = "constraintlayout" }
 cardview = { module = "androidx.cardview:cardview", version.ref = "cardview" }
 recyclerview = { module = "androidx.recyclerview:recyclerview", version.ref = "recyclerview" }
+datastore = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
 
 # Material Design
 material = { module = "com.google.android.material:material", version.ref = "material" }
