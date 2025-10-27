@@ -2,13 +2,14 @@ package br.com.alura.ceep.ui
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.lifecycleScope
 import br.com.alura.ceep.databinding.ActivitySplashScreenBinding
-import br.com.alura.ceep.ui.activity.ListaNotasActivity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -29,9 +30,14 @@ class SplashScreenActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(binding.root)
-        applyInsets(binding)
+
+        WindowInsetsControllerCompat(window, binding.root).run {
+            WindowCompat.setDecorFitsSystemWindows(window, false)
+            hide(WindowInsetsCompat.Type.systemBars())
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        }
+
         displaySplash()
     }
 
@@ -60,7 +66,7 @@ class SplashScreenActivity : AppCompatActivity() {
         startActivity(
             Intent(
                 this@SplashScreenActivity,
-                ListaNotasActivity::class.java
+                MainActivity::class.java
             )
         )
         finish()

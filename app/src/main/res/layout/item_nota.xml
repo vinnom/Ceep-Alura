@@ -11,8 +11,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <TextView
-            android:id="@+id/item_notas_titulo"
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/textview_note_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_margin="8dp"
@@ -23,8 +23,8 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:text="Título" />
 
-        <TextView
-            android:id="@+id/item_notas_descricao"
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/textview_note_description"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -32,8 +32,8 @@
             android:maxLines="6"
             android:textSize="18sp"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="@id/item_notas_titulo"
-            app:layout_constraintTop_toBottomOf="@id/item_notas_titulo"
+            app:layout_constraintStart_toStartOf="@id/textview_note_title"
+            app:layout_constraintTop_toBottomOf="@id/textview_note_title"
             tools:text="Descrição" />
 
 

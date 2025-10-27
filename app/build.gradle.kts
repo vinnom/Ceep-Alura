@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.safe.args)
 }
 
 kotlin {
@@ -41,6 +42,7 @@ android {
 
 dependencies {
     implementation(libs.room.runtime)
+    implementation(libs.androidx.activity)
     ksp(libs.room.compiler)
 
     implementation(libs.appcompat)
@@ -52,4 +54,6 @@ dependencies {
     implementation(libs.recyclerview)
     implementation(libs.material)
     implementation(libs.datastore)
+    implementation(libs.navigation.fragment)
+    implementation(libs.navigation.ui)
 }

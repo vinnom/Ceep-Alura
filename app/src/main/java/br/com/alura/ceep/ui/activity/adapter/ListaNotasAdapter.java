@@ -186,8 +186,8 @@ public class ListaNotasAdapter extends RecyclerView.Adapter<ListaNotasAdapter.No
 
 		NotasViewHolder(@NonNull final View itemView) {
 			super(itemView);
-			campoDescricao = itemView.findViewById(R.id.item_notas_descricao);
-			campoTitulo = itemView.findViewById(R.id.item_notas_titulo);
+			campoDescricao = itemView.findViewById(R.id.textview_note_description);
+			campoTitulo = itemView.findViewById(R.id.textview_note_title);
 			configuraListenerLista(itemView);
 		}
 

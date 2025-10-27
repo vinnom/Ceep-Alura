@@ -11,6 +11,9 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:ignore="GoogleAppIndexingWarning">
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="false" />
         <activity android:name=".ui.activity.FeedbackActivity" />
         <activity
             android:name=".ui.SplashScreenActivity"
@@ -23,7 +26,6 @@
             </intent-filter>
         </activity>
         <activity android:name=".ui.activity.FormularioNotaActivity" />
-        <activity android:name=".ui.activity.ListaNotasActivity" />
     </application>
 
 </manifest>
