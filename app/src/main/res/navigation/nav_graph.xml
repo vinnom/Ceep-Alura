@@ -9,6 +9,25 @@
         android:id="@+id/listNotesFragment"
         android:name="br.com.alura.ceep.ui.screen.ListNotesFragment"
         android:label="Notas"
-        tools:layout="@layout/fragment_list_notes" />
+        tools:layout="@layout/fragment_list_notes">
+
+        <action
+            android:id="@+id/action_listNotes_to_formNote"
+            app:destination="@id/formNoteFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/formNoteFragment"
+        android:name="br.com.alura.ceep.ui.screen.FormNoteFragment"
+        android:label="New note"
+        tools:layout="@layout/fragment_form_note">
+
+        <argument
+            android:name="note"
+            android:defaultValue="@null"
+            app:argType="br.com.alura.ceep.model.Note"
+            app:nullable="true" />
+
+    </fragment>
 
 </navigation>

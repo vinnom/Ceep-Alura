@@ -3,19 +3,19 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
-        android:id="@+id/home_layout_lista"
+        android:id="@+id/item_layout_list"
         android:icon="@drawable/ic_altera_layout_lista"
         android:title="@string/layout_lista"
         app:showAsAction="always" />
 
     <item
-        android:id="@+id/home_layout_grade"
+        android:id="@+id/item_layout_grid"
         android:icon="@drawable/ic_altera_layout_grade"
         android:title="@string/layout_grade"
         app:showAsAction="ifRoom" />
 
     <item
-        android:id="@+id/home_ajuda_feedback"
+        android:id="@+id/item_help_feedback"
         android:icon="@drawable/ic_ajuda_feedback"
         android:title="@string/feedback"
         app:showAsAction="ifRoom" />

@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
-        android:id="@+id/formulario_menu_salva_nota"
+        android:id="@+id/item_save_note"
         android:icon="@drawable/ic_salva_nota"
         android:title="@string/salvar_nota"
         app:showAsAction="always" />

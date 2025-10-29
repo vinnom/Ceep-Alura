@@ -36,7 +36,7 @@ public class ListaNotasAdapter extends RecyclerView.Adapter<ListaNotasAdapter.No
 	@NonNull
 	@Override
 	public NotasViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-		View item = LayoutInflater.from(contexto).inflate(R.layout.item_nota, parent, false);
+		View item = LayoutInflater.from(contexto).inflate(R.layout.item_note, parent, false);
 		return new NotasViewHolder(item);
 	}
 
