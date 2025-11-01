@@ -14,10 +14,22 @@ import androidx.lifecycle.Lifecycle
 import androidx.navigation.fragment.findNavController
 import br.com.alura.ceep.R
 import br.com.alura.ceep.databinding.FragmentFormNoteBinding
+import br.com.alura.ceep.databinding.ItemColorBinding
 import br.com.alura.ceep.ui.MainActivity
-import br.com.alura.ceep.ui.activity.adapter.PaletaCoresAdapter
 
 class FormNoteFragment : BaseFragment<FragmentFormNoteBinding>() {
+
+    enum class ColorList(val hex: String) {
+        WHITE("#FFFFFF"),
+        BLUE("#408EC9"),
+        RED("#EC2F4B"),
+        GREEN("#9ACD32"),
+        YELLOW("#F9F256"),
+        LILAC("#F1CBFF"),
+        GREY("#D2D4DC"),
+        BROWN("#A47C48"),
+        PURPLE("#BE29EC")
+    }
 
     override fun bindView(
         inflater: LayoutInflater,
@@ -42,12 +54,22 @@ class FormNoteFragment : BaseFragment<FragmentFormNoteBinding>() {
             )
         }
 
-        binding.recyclerviewColorList.run {
-            val paletaCoresAdapter = PaletaCoresAdapter(requireContext())
-            adapter = paletaCoresAdapter
-            paletaCoresAdapter.setOnCorClickListener { color ->
-                binding.root.setBackgroundColor(color.toColorInt())
-                note = note.copy(color = color)
+        binding.linealayoutColorList.run {
+            ColorList.entries.forEach { color ->
+                val colorInt = color.hex.toColorInt()
+                val colorButton = ItemColorBinding.inflate(
+                    layoutInflater,
+                    this,
+                    false,
+                ).apply { imageviewItemColor.drawable.setTint(colorInt) }
+
+                colorButton.root.setOnClickListener {
+                    note = note.copy(color = color.hex)
+                    this.setBackgroundColor(colorInt)
+                }
+
+
+                addView(colorButton.root)
             }
         }
     }
