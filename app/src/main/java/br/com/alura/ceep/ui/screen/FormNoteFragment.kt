@@ -17,9 +17,9 @@ import br.com.alura.ceep.databinding.FragmentFormNoteBinding
 import br.com.alura.ceep.databinding.ItemColorBinding
 import br.com.alura.ceep.ui.MainActivity
 
-class FormNoteFragment : BaseFragment<FragmentFormNoteBinding>() {
+class FormNoteFragment : BaseNotesFragment<FragmentFormNoteBinding>() {
 
-    enum class ColorList(val hex: String) {
+    private enum class ColorList(val hex: String) {
         WHITE("#FFFFFF"),
         BLUE("#408EC9"),
         RED("#EC2F4B"),

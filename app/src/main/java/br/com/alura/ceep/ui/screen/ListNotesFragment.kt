@@ -1,6 +1,5 @@
 package br.com.alura.ceep.ui.screen
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.Menu
@@ -18,13 +17,12 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import br.com.alura.ceep.R
 import br.com.alura.ceep.databinding.FragmentListNotesBinding
-import br.com.alura.ceep.ui.activity.FeedbackActivity
 import br.com.alura.ceep.ui.dataStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-class ListNotesFragment : BaseFragment<FragmentListNotesBinding>() {
+class ListNotesFragment : BaseNotesFragment<FragmentListNotesBinding>() {
 
     enum class LayoutType {
         LIST, GRID
@@ -98,9 +96,9 @@ class ListNotesFragment : BaseFragment<FragmentListNotesBinding>() {
                     }
 
                     R.id.item_help_feedback -> {
-                        startActivity(
-                            Intent(requireActivity(), FeedbackActivity::class.java)
-                        )
+                        val action =
+                            ListNotesFragmentDirections.actionListNotesToFeedback()
+                        findNavController().navigate(action)
                         true
                     }
 

@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
-        android:id="@+id/feedback_envia"
+        android:id="@+id/item_send_feedback"
         android:icon="@drawable/ic_envia_feedback"
         android:title="@string/envia_feedback"
         app:showAsAction="always" />
