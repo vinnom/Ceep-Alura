@@ -1,5 +1,6 @@
 package br.com.alura.ceep.ui.screen
 
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.Menu
@@ -15,6 +16,7 @@ import androidx.navigation.fragment.findNavController
 import br.com.alura.ceep.R
 import br.com.alura.ceep.databinding.FragmentFormNoteBinding
 import br.com.alura.ceep.databinding.ItemColorBinding
+import br.com.alura.ceep.model.Note
 import br.com.alura.ceep.ui.MainActivity
 
 class FormNoteFragment : BaseNotesFragment<FragmentFormNoteBinding>() {
@@ -31,6 +33,8 @@ class FormNoteFragment : BaseNotesFragment<FragmentFormNoteBinding>() {
         PURPLE("#BE29EC")
     }
 
+    private var updating = false
+
     override fun bindView(
         inflater: LayoutInflater,
         container: ViewGroup?
@@ -44,34 +48,21 @@ class FormNoteFragment : BaseNotesFragment<FragmentFormNoteBinding>() {
             runIfValid(
                 onValid = {
                     actionBar?.title = "Edit note"
+                    updating = true
                     binding.run {
                         edittextTitle.setText(title)
                         edittextDescription.setText(description)
                         root.setBackgroundColor(color.toColorInt())
                     }
                 },
-                onInvalid = { actionBar?.title = "New note" }
+                onInvalid = {
+                    actionBar?.title = "New note"
+                    updating = false
+                }
             )
         }
 
-        binding.linealayoutColorList.run {
-            ColorList.entries.forEach { color ->
-                val colorInt = color.hex.toColorInt()
-                val colorButton = ItemColorBinding.inflate(
-                    layoutInflater,
-                    this,
-                    false,
-                ).apply { imageviewItemColor.drawable.setTint(colorInt) }
-
-                colorButton.root.setOnClickListener {
-                    note = note.copy(color = color.hex)
-                    this.setBackgroundColor(colorInt)
-                }
-
-
-                addView(colorButton.root)
-            }
-        }
+        setupColorPalette()
     }
 
     override fun setupMenu() {
@@ -87,8 +78,9 @@ class FormNoteFragment : BaseNotesFragment<FragmentFormNoteBinding>() {
 
                     note.runIfValid(
                         onValid = {
-                            viewModel.save(note)
-                            findNavController().navigateUp()
+                            if (updating) viewModel.update(note)
+                            else viewModel.save(note)
+                            findNavController().popBackStack()
                         },
                         onInvalid = {
                             Toast.makeText(
@@ -107,12 +99,40 @@ class FormNoteFragment : BaseNotesFragment<FragmentFormNoteBinding>() {
         requireActivity().addMenuProvider(menuProvider, viewLifecycleOwner, Lifecycle.State.RESUMED)
     }
 
+    private fun getNoteFromArguments(): Note =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            arguments?.getParcelable("note", Note::class.java)
+        } else {
+            @Suppress("DEPRECATION")
+            arguments?.getParcelable("note")
+        } ?: Note(title = "", description = "")
+
     private fun updateNoteFromUi() {
         binding.run {
             note = note.copy(
                 title = edittextTitle.text.toString(),
                 description = edittextDescription.text.toString()
             )
+        }
+    }
+
+    private fun setupColorPalette() {
+        binding.linealayoutColorList.run {
+            ColorList.entries.forEach { color ->
+                val colorInt = color.hex.toColorInt()
+                val colorButton = ItemColorBinding.inflate(
+                    layoutInflater,
+                    this,
+                    false,
+                ).apply { imageviewItemColor.drawable.setTint(colorInt) }
+
+                colorButton.root.setOnClickListener {
+                    note = note.copy(color = color.hex)
+                    this@FormNoteFragment.binding.root.setBackgroundColor(colorInt)
+                }
+
+                addView(colorButton.root)
+            }
         }
     }
 }

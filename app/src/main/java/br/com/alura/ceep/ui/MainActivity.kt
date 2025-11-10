@@ -21,7 +21,7 @@ class MainActivity : AppCompatActivity() {
     private val binding by lazy { ActivityMainBinding.inflate(layoutInflater) }
     val viewModel by lazy {
         val app = application as App
-        val factory = NoteViewModel.NotesViewModelFactory(app.appContainer.notaDao)
+        val factory = NoteViewModel.NotesViewModelFactory(app.appContainer.noteDao)
         ViewModelProvider(this, factory)[NoteViewModel::class.java]
     }
 

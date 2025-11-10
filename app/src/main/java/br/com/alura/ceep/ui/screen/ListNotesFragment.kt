@@ -7,13 +7,16 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.core.view.MenuProvider
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import br.com.alura.ceep.R
 import br.com.alura.ceep.databinding.FragmentListNotesBinding
@@ -28,6 +31,10 @@ class ListNotesFragment : BaseNotesFragment<FragmentListNotesBinding>() {
         LIST, GRID
     }
 
+    companion object {
+        private const val KEY_LIST_LAYOUT = "list_layout"
+    }
+
     private lateinit var linearLayout: LinearLayoutManager
     private lateinit var gridLayout: StaggeredGridLayoutManager
     private val listaAdapter by lazy {
@@ -37,6 +44,41 @@ class ListNotesFragment : BaseNotesFragment<FragmentListNotesBinding>() {
             )
             findNavController().navigate(action)
         }
+    }
+    private val dataStore by lazy { requireContext().dataStore }
+    private val itemTouchCallback: ItemTouchHelper by lazy {
+        ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(
+            ItemTouchHelper.LEFT or ItemTouchHelper.UP or ItemTouchHelper.RIGHT or ItemTouchHelper.DOWN,
+            ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT
+        ) {
+            override fun onMove(
+                recyclerView: RecyclerView,
+                fromHolder: RecyclerView.ViewHolder,
+                toHolder: RecyclerView.ViewHolder
+            ): Boolean {
+                val fromPosition = fromHolder.bindingAdapterPosition
+                val toPosition = toHolder.bindingAdapterPosition
+
+                if (fromPosition == toPosition) return false
+
+                viewModel.move(fromPosition, toPosition)
+                return true
+            }
+
+            override fun onSwiped(
+                viewHolder: RecyclerView.ViewHolder,
+                direction: Int
+            ) {
+                val notePosition = viewHolder.bindingAdapterPosition
+                viewModel.delete(notePosition)
+                Toast.makeText(
+                    requireContext(),
+                    "Nota removida",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        })
+
     }
 
     override fun bindView(
@@ -51,7 +93,7 @@ class ListNotesFragment : BaseNotesFragment<FragmentListNotesBinding>() {
 
         binding.recyclerviewListNotes.run {
             adapter = listaAdapter
-//            ItemTouchHelper(NotasCallback(listaAdapter)).attachToRecyclerView(this) TODO: this is broke for now
+            itemTouchCallback.attachToRecyclerView(this)
         }
 
         binding.textviewInsertNote.setOnClickListener {
@@ -124,20 +166,20 @@ class ListNotesFragment : BaseNotesFragment<FragmentListNotesBinding>() {
     }
 
     private suspend fun getLayoutOrDefault(): String {
-        val layoutKey = stringPreferencesKey("list_layout")
+        val layoutKey = stringPreferencesKey(KEY_LIST_LAYOUT)
         val layout =
-            requireContext().dataStore.data.map { settings ->
+            dataStore.data.map { settings ->
                 settings[layoutKey] ?: LayoutType.LIST.name
             }.first()
 
         if (layout.isEmpty()) {
-            requireContext().dataStore.edit { it[layoutKey] = LayoutType.LIST.name }
+            dataStore.edit { it[layoutKey] = LayoutType.LIST.name }
         }
         return layout
     }
 
     private suspend fun setLayout(layoutValue: String) {
-        val layoutKey = stringPreferencesKey("list_layout")
-        requireContext().dataStore.edit { it[layoutKey] = layoutValue }
+        val layoutKey = stringPreferencesKey(KEY_LIST_LAYOUT)
+        dataStore.edit { it[layoutKey] = layoutValue }
     }
 }
